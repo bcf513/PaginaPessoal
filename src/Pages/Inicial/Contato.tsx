@@ -5,6 +5,16 @@ import { ReactComponent as EmailIcon } from "../../assets/svg/icons/email.svg";
 import { ReactComponent as PhoneIcon } from "../../assets/svg/icons/telefone.svg";
 import { ReactComponent as HomeIcon } from "../../assets/svg/icons/home.svg";
 import { FC, SVGProps } from "react";
+import contatos from "../../db/Contato";
+import { TipoContato } from "../../types/Contato";
+
+const ICONES_CONTATO: Record<TipoContato, FC<SVGProps<SVGSVGElement>>> = {
+  linkedin: LinkedinIcon,
+  whatsapp: WhatsappIcon,
+  email: EmailIcon,
+  github: GithubIcon,
+  localizacao: HomeIcon,
+};
 
 function IconeComTexto({
   Icone,
@@ -15,10 +25,16 @@ function IconeComTexto({
   texto: string;
   href?: string;
 }) {
+  const isExterno = href?.startsWith("http");
   return (
     <div className="icone-e-texto">
       <Icone />
-      <a className={href ? "link-contato" : ""} href={href}>
+      <a
+        className={href ? "link-contato" : ""}
+        href={href}
+        target={isExterno ? "_blank" : undefined}
+        rel={isExterno ? "noopener noreferrer" : undefined}
+      >
         {texto}
       </a>
     </div>
@@ -34,23 +50,14 @@ function Contato() {
           <h2>Contato</h2>
         </div>
         <div className="lista-contato">
-          <IconeComTexto
-            Icone={LinkedinIcon}
-            texto="linkedin.com/in/bcf513/"
-            href={"https://www.linkedin.com/in/bcf513/"}
-          />
-          <IconeComTexto
-            Icone={WhatsappIcon}
-            texto="+55 41 99808-3550"
-            href={"https://wa.me/5541998083550"}
-          />
-          <IconeComTexto Icone={EmailIcon} texto="bcf513@gmail.com" />
-          <IconeComTexto
-            Icone={GithubIcon}
-            texto="github.com/bcf513"
-            href="https://github.com/bcf513"
-          />
-          <IconeComTexto Icone={HomeIcon} texto="Curitiba, Paraná, Brasil" />
+          {contatos.map((contato) => (
+            <IconeComTexto
+              key={contato.tipo}
+              Icone={ICONES_CONTATO[contato.tipo]}
+              texto={contato.valor}
+              href={contato.href}
+            />
+          ))}
         </div>
       </div>
     </div>

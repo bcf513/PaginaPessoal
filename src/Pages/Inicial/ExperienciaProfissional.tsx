@@ -2,43 +2,25 @@ import { ReactComponent as WorkIcon } from "../../assets/svg/icons/work.svg";
 import experienciasProfissionais from "../../db/ExperienciaProfissional";
 import TypeExperienciaProfissional from "../../types/ExperienciaProfissional";
 import Descricao from "../../Components/Descricao/Descricao";
+import { formatarDataExperiencia } from "../../utils/formatacao";
 
 function Experiencia({
   experiencia,
 }: Readonly<{ experiencia: TypeExperienciaProfissional }>) {
   const { dataInicio, dataFim, funcao, empresa, descricao } = experiencia;
 
-  function capitalizeFirstLetter(str: string) {
-    return str.charAt(0).toUpperCase() + str.slice(1);
-  }
-
-  function getDuracao(date: Date) {
-    const diffInYears = dataFim
-      ? dataFim.getFullYear() -
-        dataInicio.getFullYear() +
-        (dataFim.getMonth() - dataInicio.getMonth()) / 12
-      : 0;
-
-    if (diffInYears < 1) {
-      return capitalizeFirstLetter(
-        date.toLocaleDateString("pt-BR", {
-          month: "long",
-          year: "numeric",
-        })
-      );
-    } else {
-      return date.getFullYear().toString();
-    }
-  }
-
   return (
     <div className="curso">
       <div className="container-data">
-        <p className="data-curso">{getDuracao(dataInicio)}</p>
+        <p className="data-curso">
+          {formatarDataExperiencia(dataInicio, dataInicio, dataFim)}
+        </p>
         {dataFim && (
           <>
             <p className="data-curso data-curso-separator"> - </p>
-            <p className="data-curso">{getDuracao(dataFim)}</p>
+            <p className="data-curso">
+              {formatarDataExperiencia(dataFim, dataInicio, dataFim)}
+            </p>
           </>
         )}
       </div>

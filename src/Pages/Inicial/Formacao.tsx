@@ -3,6 +3,7 @@ import { ReactComponent as BookIcon } from "../../assets/svg/icons/book.svg";
 import { ReactComponent as SchoolIcon } from "../../assets/svg/icons/school.svg";
 import TypeCurso from "../../types/Curso";
 import cursos from "../../db/Curso";
+import idiomas from "../../db/Idioma";
 import { Fragment } from "react";
 
 function Curso({ curso }: { curso: TypeCurso }) {
@@ -78,12 +79,13 @@ function Formacao() {
           <h2>Idiomas</h2>
         </div>
         <div className="lista-idiomas">
-          <p className="nome-curso">
-            <strong>Português - Fluente</strong>
-          </p>
-          <p className="nome-curso">
-            <strong>Inglês - Avançado</strong>
-          </p>
+          {idiomas.map((item) => (
+            <p key={item.idioma} className="nome-curso">
+              <strong>
+                {item.idioma} - {item.nivel}
+              </strong>
+            </p>
+          ))}
         </div>
       </div>
     </div>
