@@ -2,7 +2,15 @@ import { Fragment } from "react";
 import { ChevronRight, Code2, Eye, FileText } from "lucide-react";
 import { ModoVisualizacao } from "../../features/ide/useIdeState";
 import { ArquivoVirtual } from "../../types/FileSystem";
+import { CodeView } from "../views/CodeView";
+import { ContactPreview } from "../views/ContactPreview";
+import { EducationPreview } from "../views/EducationPreview";
+import { ExperiencePreview } from "../views/ExperiencePreview";
+import { MarkdownView } from "../views/MarkdownView";
+import { PackagePreview } from "../views/PackagePreview";
+import { ProjectPreview } from "../views/ProjectPreview";
 import { ReadmeView } from "../views/ReadmeView";
+import { SkillsPreview } from "../views/SkillsPreview";
 
 interface EditorProps {
   readonly arquivo: ArquivoVirtual | null;
@@ -43,8 +51,66 @@ export function Editor({
     );
   }
 
+  function renderizarPreview(alvo: ArquivoVirtual): JSX.Element {
+    const { dados, caminho } = alvo;
+
+    switch (dados.kind) {
+      case "readme":
+        return (
+          <ReadmeView
+            sobre={dados.data}
+            onAbrirArquivo={onAbrirArquivo}
+            onAlternarTerminal={onAlternarTerminal}
+          />
+        );
+      case "about":
+        return (
+          <MarkdownView sobre={dados.data} onAbrirArquivo={onAbrirArquivo} />
+        );
+      case "experience":
+        return <ExperiencePreview experiencia={dados.data} caminho={caminho} />;
+      case "project":
+        return (
+          <ProjectPreview
+            projeto={dados.data}
+            caminho={caminho}
+            destaque={dados.destaque}
+          />
+        );
+      case "academic":
+        return (
+          <EducationPreview
+            kind="academic"
+            cursos={dados.data}
+            caminho={caminho}
+          />
+        );
+      case "courses":
+        return (
+          <EducationPreview
+            kind="courses"
+            cursos={dados.data}
+            caminho={caminho}
+          />
+        );
+      case "languages":
+        return (
+          <EducationPreview
+            kind="languages"
+            idiomas={dados.data}
+            caminho={caminho}
+          />
+        );
+      case "skills":
+        return <SkillsPreview categoria={dados.data} caminho={caminho} />;
+      case "contact":
+        return <ContactPreview contatos={dados.data} caminho={caminho} />;
+      case "package":
+        return <PackagePreview dados={dados.data} caminho={caminho} />;
+    }
+  }
+
   const partesCaminho = arquivo.caminho.split("/");
-  const linhasCodigo = arquivo.conteudoBruto.split("\n");
 
   return (
     <section
@@ -100,28 +166,12 @@ export function Editor({
 
       <div className="ide-editor-body">
         {modoVisualizacao === "code" ? (
-          <div className="ide-code-view" role="region" aria-label="Código fonte">
-            {linhasCodigo.map((linha, idx) => (
-              <div key={idx} className="ide-code-line">
-                <span className="ide-line-number">{idx + 1}</span>
-                <span className="ide-line-content">{linha || " "}</span>
-              </div>
-            ))}
-          </div>
-        ) : arquivo.dados.kind === "readme" ? (
-          <ReadmeView
-            sobre={arquivo.dados.data}
-            onAbrirArquivo={onAbrirArquivo}
-            onAlternarTerminal={onAlternarTerminal}
+          <CodeView
+            conteudo={arquivo.conteudoBruto}
+            extensao={arquivo.extensao}
           />
         ) : (
-          <div className="ide-preview-placeholder">
-            <div className="ide-preview-header">
-              <span className="ide-preview-badge">{arquivo.linguagem}</span>
-              <h1 className="ide-preview-title">{arquivo.nome}</h1>
-            </div>
-            <pre className="ide-preview-raw">{arquivo.conteudoBruto}</pre>
-          </div>
+          renderizarPreview(arquivo)
         )}
       </div>
     </section>
