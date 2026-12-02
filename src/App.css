@@ -27,17 +27,13 @@
   --ide-accent-green: #6a9955;
   --ide-accent-purple: #c586c0;
   --ide-status-bar: #007acc;
-  --ide-font-mono: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+  --ide-font-mono:
+    "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
 }
 
 body {
   width: 100%;
   margin: 0;
-}
-
-svg {
-  width: var(--svg);
-  height: var(--svg);
 }
 
 .background {
