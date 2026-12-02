@@ -2,11 +2,14 @@ import { Fragment } from "react";
 import { ChevronRight, Code2, Eye, FileText } from "lucide-react";
 import { ModoVisualizacao } from "../../features/ide/useIdeState";
 import { ArquivoVirtual } from "../../types/FileSystem";
+import { ReadmeView } from "../views/ReadmeView";
 
 interface EditorProps {
   readonly arquivo: ArquivoVirtual | null;
   readonly modoVisualizacao: ModoVisualizacao;
   readonly onAlternarModo: (caminho: string, modo: ModoVisualizacao) => void;
+  readonly onAbrirArquivo: (caminho: string) => void;
+  readonly onAlternarTerminal: () => void;
   readonly onReabrirReadme: () => void;
 }
 
@@ -14,6 +17,8 @@ export function Editor({
   arquivo,
   modoVisualizacao,
   onAlternarModo,
+  onAbrirArquivo,
+  onAlternarTerminal,
   onReabrirReadme,
 }: EditorProps) {
   if (!arquivo) {
@@ -103,6 +108,12 @@ export function Editor({
               </div>
             ))}
           </div>
+        ) : arquivo.dados.kind === "readme" ? (
+          <ReadmeView
+            sobre={arquivo.dados.data}
+            onAbrirArquivo={onAbrirArquivo}
+            onAlternarTerminal={onAlternarTerminal}
+          />
         ) : (
           <div className="ide-preview-placeholder">
             <div className="ide-preview-header">

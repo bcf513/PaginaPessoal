@@ -67,6 +67,8 @@ export function IdeLayout() {
             arquivo={ide.arquivoAtivo}
             modoVisualizacao={ide.modoVisualizacao}
             onAlternarModo={ide.alternarModoVisualizacao}
+            onAbrirArquivo={ide.abrirArquivo}
+            onAlternarTerminal={ide.alternarTerminal}
             onReabrirReadme={ide.reabrirReadme}
           />
 
