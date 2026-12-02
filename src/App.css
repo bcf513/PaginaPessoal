@@ -274,3 +274,30 @@ body {
     background-image: url("./assets/images/Background_Contato_640.jpg");
   }
 }
+
+/* Padrão moderno (Firefox, Chrome 121+, Edge 121+, Safari 26.2+) */
+* {
+  scrollbar-width: thin; /* auto | thin | none */
+  scrollbar-color: var(--ide-bg-editor) var(--ide-bg-sidebar); /* cor do controle (thumb) | cor da faixa (track) */
+}
+
+/* Fallback para navegadores baseados em WebKit */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 999px;
+  border: 2px solid #e2e8f0;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
