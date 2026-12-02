@@ -1,14 +1,8 @@
 import "./App.css";
-import { Header } from "./Components/Header/Header";
-import Inicial from "./Pages/Inicial/Inicial";
+import IdeLayout from "./Components/ide/IdeLayout";
 
 function App() {
-  return (
-    <>
-      <Header />
-      <Inicial />
-    </>
-  );
+  return <IdeLayout />;
 }
 
 export default App;
