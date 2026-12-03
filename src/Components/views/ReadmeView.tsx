@@ -36,7 +36,7 @@ export function ReadmeView({
   onAlternarTerminal,
 }: ReadmeViewProps) {
   const tempoExperiencia = calcularTempoDeExperiencia(
-    experienciasProfissionais
+    experienciasProfissionais,
   );
 
   const atalhos: AtalhoNavegacao[] = [
@@ -96,7 +96,6 @@ export function ReadmeView({
         </div>
 
         <div className="readme-hero-info">
-          <p className="readme-eyebrow">README.md</p>
           <h1 className="readme-title">{sobre.nome}</h1>
           <p className="readme-role">{sobre.cargo}</p>
           <p className="readme-location">

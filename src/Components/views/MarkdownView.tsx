@@ -10,13 +10,12 @@ interface MarkdownViewProps {
 
 export function MarkdownView({ sobre, onAbrirArquivo }: MarkdownViewProps) {
   const tempoExperiencia = calcularTempoDeExperiencia(
-    experienciasProfissionais
+    experienciasProfissionais,
   );
 
   return (
     <article className="view-markdown view-about">
       <header className="view-doc-header">
-        <span className="view-doc-path">about.md</span>
         <h1>Sobre mim</h1>
         <p className="view-doc-subtitle">
           <strong>{sobre.nome}</strong> — {sobre.cargo}

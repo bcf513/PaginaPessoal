@@ -430,6 +430,7 @@
   font-size: 14px;
   line-height: 1.5;
   list-style: none;
+  width: 100%;
 }
 
 .view-tags-row {

@@ -10,7 +10,6 @@ export function SkillsPreview({ categoria, caminho }: SkillsPreviewProps) {
   return (
     <article className="view-markdown">
       <header className="view-doc-header">
-        <span className="view-doc-path">{caminho}</span>
         <h1 className="view-heading-with-icon">
           <Wrench size={22} aria-hidden="true" />
           <span>{categoria.categoria}</span>

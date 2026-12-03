@@ -20,11 +20,10 @@ interface ContactPreviewProps {
   readonly caminho: string;
 }
 
-export function ContactPreview({ contatos, caminho }: ContactPreviewProps) {
+export function ContactPreview({ contatos }: ContactPreviewProps) {
   return (
     <article className="view-markdown">
       <header className="view-doc-header">
-        <span className="view-doc-path">{caminho}</span>
         <h1 className="view-heading-with-icon">
           <Mail size={22} aria-hidden="true" />
           <span>Contato</span>

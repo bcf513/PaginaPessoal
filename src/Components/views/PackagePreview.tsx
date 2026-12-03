@@ -13,7 +13,6 @@ export function PackagePreview({ dados, caminho }: PackagePreviewProps) {
   return (
     <article className="view-markdown">
       <header className="view-doc-header">
-        <span className="view-doc-path">{caminho}</span>
         <h1 className="view-heading-with-icon">
           <Package size={22} aria-hidden="true" />
           <span>{nome}</span>

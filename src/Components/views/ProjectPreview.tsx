@@ -10,7 +10,6 @@ interface ProjectPreviewProps {
 
 export function ProjectPreview({
   projeto,
-  caminho,
   destaque = false,
 }: ProjectPreviewProps) {
   const { dataInicio, dataFim, habilidades, descricao, link } = projeto;
@@ -20,12 +19,9 @@ export function ProjectPreview({
       className={`view-markdown ${destaque ? "view-project-featured" : ""}`}
     >
       <header
-        className={`view-doc-header ${
-          destaque ? "view-featured-banner" : ""
-        }`}
+        className={`view-doc-header ${destaque ? "view-featured-banner" : ""}`}
       >
         <div className="view-doc-badges">
-          <span className="view-doc-path">{caminho}</span>
           {destaque && (
             <span className="view-featured-badge">
               <Sparkles size={13} aria-hidden="true" />

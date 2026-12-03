@@ -25,7 +25,7 @@ export function ExperiencePreview({
   const inicioFormatado = formatarDataExperiencia(
     dataInicio,
     dataInicio,
-    dataFim
+    dataFim,
   );
   const fimFormatado = dataFim
     ? formatarDataExperiencia(dataFim, dataInicio, dataFim)
@@ -34,28 +34,29 @@ export function ExperiencePreview({
   return (
     <article className="view-markdown">
       <header className="view-doc-header">
-        <div className="view-doc-badges">
-          <span className="view-doc-path">{caminho}</span>
-          <span
-            className={`view-area-badge ${
-              desenvolvedor ? "is-dev" : "is-tech"
-            }`}
-          >
-            {desenvolvedor ? (
-              <>
-                <Briefcase size={13} aria-hidden="true" />
-                <span>Desenvolvimento de Software</span>
-              </>
-            ) : (
-              <>
-                <Cpu size={13} aria-hidden="true" />
-                <span>Eletrônica</span>
-              </>
-            )}
-          </span>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <h1>{funcao}</h1>
+          <div className="view-doc-badges">
+            <span
+              className={`view-area-badge ${
+                desenvolvedor ? "is-dev" : "is-tech"
+              }`}
+            >
+              {desenvolvedor ? (
+                <>
+                  <Briefcase size={13} aria-hidden="true" />
+                  <span>Desenvolvimento de Software</span>
+                </>
+              ) : (
+                <>
+                  <Cpu size={13} aria-hidden="true" />
+                  <span>Eletrônica</span>
+                </>
+              )}
+            </span>
+          </div>
         </div>
 
-        <h1>{funcao}</h1>
         <p className="view-doc-subtitle">{empresa}</p>
         <p className="view-period">
           <Calendar size={14} aria-hidden="true" />
